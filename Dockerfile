@@ -1,6 +1,6 @@
 ### Multi-stage build: builder (Go 1.25) -> distroless runtime
 
-FROM --platform=$BUILDPLATFORM golang:1.25-bookworm AS builder
+FROM --platform=${TARGETPLATFORM} golang:1.25-bookworm AS builder
 ARG TARGETOS
 ARG TARGETARCH
 WORKDIR /src
