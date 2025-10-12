@@ -1,12 +1,18 @@
-name: Build develop images on push to master
+name: Develop build
 
 on:
   push:
     branches:
       - master
+    paths:
+      - '**/*.go'
+      - 'go.mod'
+      - 'go.sum'
+      - 'Dockerfile'
 
 jobs:
   build-and-push:
+    name: Build and push develop docker image
     runs-on: ubuntu-latest
     permissions:
       contents: read
