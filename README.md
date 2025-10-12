@@ -1,7 +1,17 @@
 # Itron Go MQTT Bridge
 
+![License](https://img.shields.io/github/license/user00265/itron-go-mqtt)
+![Go version](https://img.shields.io/github/go-mod/go-version/user00265/itron-go-mqtt)
+![Go Report Card](https://goreportcard.com/badge/github.com/user00265/itron-go-mqtt)
 ![Release CI](https://github.com/user00265/itron-go-mqtt/actions/workflows/release.yml/badge.svg)
 ![Develop CI](https://github.com/user00265/itron-go-mqtt/actions/workflows/develop.yml/badge.svg)
+![Docker Pulls](https://img.shields.io/docker/pulls/user00265/itron-go-mqtt)
+![Docker Image Size](https://img.shields.io/docker/image-size/user00265/itron-go-mqtt/latest)
+![Latest Release](https://img.shields.io/github/v/release/user00265/itron-go-mqtt)
+![Last Commit](https://img.shields.io/github/last-commit/user00265/itron-go-mqtt)
+![Open Issues](https://img.shields.io/github/issues/user00265/itron-go-mqtt)
+![Open PRs](https://img.shields.io/github/issues-pr/user00265/itron-go-mqtt)
+![GitHub Stars](https://img.shields.io/github/stars/user00265/itron-go-mqtt?style=social)
 
 A Go implementation for the [Gen5 Riva utility power meter by Itron](https://na.itron.com/products/gen5-riva-meter "Gen5 Riva Meter") that communicates with the meter API and bridges that information to MQTT brokers for Home Assistant integration or other integrations based on customizable configuration and MQTT topic prefix.
 
