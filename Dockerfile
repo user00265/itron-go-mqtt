@@ -45,6 +45,10 @@ COPY --from=builder /out/itron-go-mqtt /itron-go-mqtt
 # Copy any discovered libs from builder into the final image (if present)
 COPY --from=builder /out/libs/ /usr/lib/
 
+# Endpoint definitions are loaded at runtime via the relative path
+# "configs/<file>.yaml", so they must sit under the working dir.
+COPY --from=builder /src/configs/ /configs/
+
 # Default working dir
 WORKDIR /
 

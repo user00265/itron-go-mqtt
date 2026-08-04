@@ -206,12 +206,28 @@ func getMeterInfo(conn tls.SSLConnection, host string) (*config.MeterInfo, error
 	return meterInfo, nil
 }
 
-// getEndpointsFile determines which endpoints configuration file to use
+// getEndpointsFile determines which endpoints configuration file to use.
+// Firmware-specific files are optional: the resource indices under /upt are
+// assigned by the meter itself and can differ between versions, but if we
+// don't ship a file for this version the default is better than nothing.
 func getEndpointsFile(swVer string) string {
-	if swVer == "3.2.39" {
-		return "configs/endpoints_3_2_39.yaml"
+	const defaultEndpoints = "configs/endpoints_default.yaml"
+
+	versioned := map[string]string{
+		"3.2.39": "configs/endpoints_3_2_39.yaml",
 	}
-	return "configs/endpoints_default.yaml"
+
+	file, ok := versioned[swVer]
+	if !ok {
+		return defaultEndpoints
+	}
+
+	if _, err := os.Stat(file); err != nil {
+		logger.Warnf("No endpoints configuration shipped for SwVer %s (%s); falling back to %s. Reported values may be incorrect for this firmware.", swVer, file, defaultEndpoints)
+		return defaultEndpoints
+	}
+
+	return file
 }
 
 // readHTTPResponse reads data from the SSL connection, parsing headers and content-length.
